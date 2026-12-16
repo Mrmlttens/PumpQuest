@@ -194,3 +194,5 @@ body.pq-art-mode .ambient{display:none}
 @media(max-height:650px){.pq2-stage-caption small{display:none}.pq-art-scene{inset:120px 0 calc(155px + var(--pq2-safe-bottom))!important}.pq-art-legend{bottom:calc(168px + var(--pq2-safe-bottom))}.pq2-week{bottom:calc(132px + var(--pq2-safe-bottom))}}
 @media(max-width:350px){.pq-clean-face{right:8px}.pq-clean-face button,.pq-clean-face .pq-muscle-switch{min-width:37px;font-size:8px}.pq2-stage-caption{left:12px}.pq2-stage-caption strong{font-size:12px}.pq2-week i{width:20px;height:20px}}
 @media(prefers-reduced-motion:reduce){.pq-reward-emblem,.pq-air-particles i{animation:none!important}}
+
+.pq2-result{padding:12px 10px;margin:8px 0;border-left:3px solid #d9f398;background:#22302a;text-align:left;display:flex;flex-direction:column;gap:4px}.pq2-result strong{font-size:13px;color:#d9f398}.pq2-result small{font-size:11px;color:#d5decb}.pq-clean-streak{width:48px}.pq-champion-line>span{max-width:56%;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
