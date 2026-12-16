@@ -63,7 +63,15 @@ public final class MainActivity extends Activity {
         return true;
       }
     });
+    webView.setOnApplyWindowInsetsListener((v,insets)->{
+      if(android.os.Build.VERSION.SDK_INT>=30){
+        android.graphics.Insets safe=insets.getInsets(android.view.WindowInsets.Type.systemBars()|android.view.WindowInsets.Type.displayCutout()|android.view.WindowInsets.Type.ime());
+        v.setPadding(safe.left,safe.top,safe.right,safe.bottom);
+      }
+      return insets;
+    });
     setContentView(webView);
+    webView.requestApplyInsets();
     webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html");
   }
 
