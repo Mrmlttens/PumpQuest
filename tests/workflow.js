@@ -6,7 +6,7 @@ function element(id){if(!elements.has(id))elements.set(id,{innerHTML:'',classLis
 const listeners={},storage=new Map();
 const context={console,Date,Math,JSON,Number,String,Array,Map,Set,Promise,structuredClone,setInterval:()=>{},setTimeout:()=>0,clearTimeout:()=>{},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},location:{protocol:'file:'},navigator:{},window:{scrollTo(){},confirm:()=>true},document:{querySelector:s=>element(s),body:{dataset:{},classList:{add(){},remove(){},toggle(){},contains(){return false}}},getElementById:()=>element('pq3d-canvas'),addEventListener:(n,fn)=>listeners[n]=fn}};
 context.window.window=context.window;vm.createContext(context);
-for(const n of ['data.js','anatomy.js','artmap.js','insights.js','importer.js','app.js'])vm.runInContext(fs.readFileSync(path.join(root,n),'utf8'),context);
+for(const n of ['data.js','anatomy.js','artmap.js','insights.js','importer.js','progression.js','app.js'])vm.runInContext(fs.readFileSync(path.join(root,n),'utf8'),context);
 const get=()=>JSON.parse(storage.get('pumpquest.save.v1'));
 const click=(action,dataset={})=>{const t={dataset:{action,...dataset},closest:()=>t};listeners.click({target:t,preventDefault(){}})};
 const input=(dataset,value,id='')=>listeners.input({target:{dataset,value:String(value),id}});
@@ -53,5 +53,5 @@ assert.equal(get().workouts[0].exercises[0].sets[0].reps,9);
 click('startRoutine',{id:'push'});
 assert.equal(get().activeWorkout.exercises[0].sets[0].weight,'195');
 assert.equal(get().activeWorkout.exercises[0].sets[0].reps,'9');
-assert.equal(get().profile.totalXp,90,'Editing history does not award or remove earned XP');
+assert.equal(get().profile.totalXp,48,'Editing history does not award or remove earned XP');
 console.log('PASS: weekday routines, prefilled history, single tap, autosave, editable history, no duplicate XP');
