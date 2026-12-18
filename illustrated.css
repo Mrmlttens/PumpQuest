@@ -198,3 +198,6 @@ body.pq-art-mode .ambient{display:none}
 .pq2-result{padding:12px 10px;margin:8px 0;border-left:3px solid #d9f398;background:#22302a;text-align:left;display:flex;flex-direction:column;gap:4px}.pq2-result strong{font-size:13px;color:#d9f398}.pq2-result small{font-size:11px;color:#d5decb}.pq-clean-streak{width:48px}.pq-champion-line>span{max-width:56%;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .pq2-aura{transform-origin:478px 765px;animation:pq2-aura 5s ease-in-out infinite alternate}@keyframes pq2-aura{from{opacity:.25;transform:scale(.98)}to{opacity:.65;transform:scale(1.015)}}@media(prefers-reduced-motion:reduce){.pq2-aura{animation:none}}
+
+/* iOS safe area and readable workout inputs. */
+.pq-home.pq-illustrated-home{height:100vh;height:100dvh}.pq-drawer input,.pq-drawer select,.pq-drawer textarea,.modal input,.modal select,.modal textarea{font-size:16px;max-width:100%}button,input,select,textarea{-webkit-tap-highlight-color:transparent}button{touch-action:manipulation}.pq2-dock button{min-height:44px}.pq-clean-face button{min-height:36px}.pq-clean-start{touch-action:manipulation}html{-webkit-text-size-adjust:100%}.pq-drawer-scroll{-webkit-overflow-scrolling:touch}
