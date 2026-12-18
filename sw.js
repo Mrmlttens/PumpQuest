@@ -1,4 +1,4 @@
-const CACHE='pumpquest-training-grounds-v2.0-rc2';
+const CACHE='pumpquest-training-grounds-v2.0-rc3';
 const ASSETS=['./','./index.html','./styles.css','./skin-contract.js','./artmap.js','./illustrated.css','./assets/champion-stormhorn-front.webp','./assets/champion-stormhorn-back.webp','./assets/stage-backdrop.webp','./assets/sculpt.js','./scene3d.js','./progression.js','./app.js','./anatomy.js','./data.js','./insights.js','./importer.js','./manifest.webmanifest','./assets/storm-titan.webp','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('pumpquest-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
