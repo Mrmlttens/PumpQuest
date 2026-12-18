@@ -1,0 +1,37 @@
+name: Mobile browser checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [pq-2.0]
+    paths:
+      - '*.js'
+      - '*.html'
+      - '*.css'
+      - 'tests/mobile-browser.cjs'
+      - '.github/workflows/mobile-browser.yml'
+permissions:
+  contents: read
+jobs:
+  test-mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Test touch layouts and workout persistence
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/pq-http.log 2>&1 &
+          for i in 1 2 3 4 5; do curl -fs http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node tests/mobile-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: PumpQuest-mobile-screenshots
+          path: mobile-*.png
+          if-no-files-found: warn
